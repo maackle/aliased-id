@@ -55,6 +55,10 @@ where
     }
 }
 
+pub fn rename_self<'a, T: AnyNameableBounds<'a>>(t: &'a T, pretty: bool) -> String {
+    rename(t, &[AnyNameable::new(t)], pretty)
+}
+
 pub fn rename<T: std::fmt::Debug>(t: &T, nameables: &[AnyNameable], pretty: bool) -> String {
     let debug = if pretty {
         format!("{:#?}", t)
